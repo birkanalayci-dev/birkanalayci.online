@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PublicationList from '../../components/PublicationList.astro';
 import { LINKS, REPOS } from '../../data/site';
+import { PEER_REVIEWS, reviewTotal } from '../../data/reviews';
 
 const title = 'Research & Publications — Birkan Alaycı, MD';
 const description =
@@ -60,6 +61,28 @@ const description =
       <div class="mt-3">
         <PublicationList lang="en" />
       </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <h2>Peer review</h2>
+      {
+        PEER_REVIEWS.map((y) => {
+          const total = reviewTotal(y);
+          const n = y.journals.length;
+          return (
+            <>
+              <p class="mt-1">
+                In {y.year} I completed {total} peer {total === 1 ? 'review' : 'reviews'} for {n} {n === 1 ? 'journal' : 'journals'}.
+              </p>
+              <ul class="tag-row mt-2">
+                {y.journals.map((j) => <li class="tag-chip">{j.journal} ({j.count})</li>)}
+              </ul>
+            </>
+          );
+        })
+      }
     </div>
   </section>
 
