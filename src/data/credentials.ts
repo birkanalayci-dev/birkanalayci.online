@@ -33,6 +33,11 @@ export const MEMBERSHIPS: Membership[] = [
     name: 'European Organisation for Research and Treatment of Cancer',
     note: { tr: 'Affiliate Member', en: 'Affiliate Member' },
   },
+  {
+    abbr: 'EACR',
+    name: 'European Association for Cancer Research',
+    note: { tr: 'Student Member', en: 'Student Member' },
+  },
   { abbr: 'ESE', name: 'European Society of Endocrinology' },
   {
     abbr: 'TİHUD',
@@ -43,6 +48,7 @@ export const MEMBERSHIPS: Membership[] = [
     },
   },
   { abbr: 'DAHUDER', name: 'Dahiliye Uzmanları Derneği' },
+  { abbr: 'MOKAD', name: 'Moleküler Kanser Araştırma Derneği' },
 ];
 
 export type Certificate = {
@@ -79,6 +85,24 @@ export const CERTIFICATES: Certificate[] = [
       en: 'Basics of Clinical Research and Biostatistics',
     },
     issuer: 'European School of Oncology',
+    year: 2026,
+  },
+  {
+    abbr: 'ESO',
+    title: {
+      tr: 'Comprehensive Online Course on Oncology Research and Clinical Trials',
+      en: 'Comprehensive Online Course on Oncology Research and Clinical Trials',
+    },
+    issuer: 'European School of Oncology',
+    year: 2026,
+  },
+  {
+    abbr: 'ECRIN',
+    title: {
+      tr: 'Planning and Management of Multinational Studies',
+      en: 'Planning and Management of Multinational Studies',
+    },
+    issuer: 'European Clinical Research Infrastructure Network / ERA4Health',
     year: 2026,
   },
   {
