@@ -35,9 +35,9 @@ export const PUBLICATIONS: Publication[] = [
     doi: '10.1186/s12902-026-02679-z',
     status: { tr: 'Erken erişim', en: 'Article in Press' },
   },
-  // COSTEM 2026 poster bildirileri. Yazar adları ve sırası kongre sitesindeki
-  // özet PDF'lerinde basıldığı gibidir. Özet kitabı yayımlanırsa venue'ye
-  // künye ve varsa DOI eklenecek.
+  // COSTEM 2026 poster bildirileri. Yazar adları, sırası ve poster numaraları
+  // kongre sitesindeki özet PDF'lerinde basıldığı gibidir. Özet kitabı ya da
+  // indeks kaydı yok (Kasım 2026 kontrolü).
   {
     title:
       'Outcomes and Prognostic Factors of Allogeneic Hematopoietic Stem Cell Transplantation in Patients Aged ≥65 Years with Acute Myeloid Leukemia: A Single-Center Retrospective Analysis',
@@ -50,7 +50,7 @@ export const PUBLICATIONS: Publication[] = [
       { name: 'Mutlu Arat' },
     ],
     venue:
-      '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026',
+      '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026 · Poster #18',
     year: 2026,
     type: 'poster',
   },
@@ -66,7 +66,7 @@ export const PUBLICATIONS: Publication[] = [
       { name: 'Mutlu Arat' },
     ],
     venue:
-      '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026',
+      '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026 · Poster #4',
     year: 2026,
     type: 'poster',
   },
@@ -81,7 +81,7 @@ export const PUBLICATIONS: Publication[] = [
       { name: 'Mutlu Arat' },
     ],
     venue:
-      '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026',
+      '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026 · Poster #19',
     year: 2026,
     type: 'poster',
   },
@@ -93,7 +93,7 @@ export const PUBLICATIONS: Publication[] = [
       { name: 'Birkan Alaycı', self: true },
       { name: 'Fatih Borlu' },
     ],
-    venue: 'Cureus',
+    venue: 'Cureus 2025;17(9):e91588',
     year: 2025,
     type: 'article',
     url: 'https://doi.org/10.7759/cureus.91588',
