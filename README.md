@@ -19,6 +19,7 @@ src/
   data/site.ts          → isim/kurum satırı, linkler, açık kaynak projeler, navigasyon, UI metinleri (TEK kaynak)
   data/publications.ts  → yayın listesi (yalnızca doğrulanmış künyeler)
   data/credentials.ts   → mesleki üyelikler, yeterlilik ve sertifikalar (TEK kaynak)
+  data/reviews.ts       → hakemlik: yıl ve dergi bazında değerlendirme sayıları (TEK kaynak)
   layouts/Base.astro    → <head>, SEO, hreflang (tr/en), OG, schema.org Person JSON-LD
   components/           → Header (nav + TR|EN + mobil menü), Footer, PublicationList, Ledger (üyelik/sertifika satırları)
   pages/                → TR sayfalar (/, /hakkimda, /arastirma, /uyelikler, /iletisim, /kisisel)

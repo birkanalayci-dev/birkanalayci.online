@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PublicationList from '../components/PublicationList.astro';
 import { LINKS, REPOS } from '../data/site';
+import { PEER_REVIEWS, reviewTotal } from '../data/reviews';
 
 const title = 'Araştırma & Yayınlar — Dr. Birkan Alaycı';
 const description =
@@ -60,6 +61,24 @@ const description =
       <div class="mt-3">
         <PublicationList lang="tr" />
       </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <h2>Hakemlik</h2>
+      {
+        PEER_REVIEWS.map((y) => (
+          <>
+            <p class="mt-1">
+              {y.year} yılında {y.journals.length} dergi için {reviewTotal(y)} hakem değerlendirmesi tamamladım.
+            </p>
+            <ul class="tag-row mt-2">
+              {y.journals.map((j) => <li class="tag-chip">{j.journal} ({j.count})</li>)}
+            </ul>
+          </>
+        ))
+      }
     </div>
   </section>
 
