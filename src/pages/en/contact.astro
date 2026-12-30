@@ -4,7 +4,7 @@ import { LINKS, SITE } from '../../data/site';
 
 const title = 'Contact — Birkan Alaycı, MD';
 const description =
-  'Academic and professional contact for Birkan Alaycı, MD: LinkedIn, ORCID, Google Scholar, ResearchGate and GitHub profiles. Clinical Trials Unit, Koç University.';
+  'Contact Birkan Alaycı, MD, Physician-Investigator at Koç University Hospital, about research collaborations, publications and open data.';
 ---
 
 <Base {title} {description} lang="en" trHref="/iletisim/" enHref="/en/contact/">
@@ -13,12 +13,16 @@ const description =
       <p class="eyebrow">Contact</p>
       <h1>Academic &amp; professional contact</h1>
       <p class="lead mt-2">
-        For research collaboration, publications and academic matters, please use
-        the channels below.
+        For research collaborations or questions about a publication, send me
+        a message on LinkedIn. Please include the topic or paper title so I
+        can find the relevant work.
       </p>
-
-      <ul class="linklist mt-4">
-        <li><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <div class="cta-row mt-3">
+        <a class="btn btn-primary" href={LINKS.linkedin} target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-secondary" href="/en/research/#open-data">Data and R code</a>
+      </div>
+      <h2 class="mt-4">Research profiles</h2>
+      <ul class="linklist mt-2">
         <li><a href={LINKS.orcid} target="_blank" rel="noopener">ORCID</a></li>
         <li><a href={LINKS.scholar} target="_blank" rel="noopener">Google Scholar</a></li>
         <li><a href={LINKS.researchgate} target="_blank" rel="noopener">ResearchGate</a></li>
@@ -26,11 +30,11 @@ const description =
       </ul>
 
       <div class="note mt-4">
-        <strong>Affiliation:</strong> {SITE.affiliationEn}, {SITE.cityEn}.
+        <strong>Physician-Investigator</strong> · {SITE.affiliationEn}, {SITE.cityEn}.
       </div>
 
       <p class="small muted mt-4">
-        This website does not offer consultations, appointments or medical advice.
+        This website does not offer consultations, appointments or medical advice. Please do not send patient information or medical records.
       </p>
     </div>
   </section>
