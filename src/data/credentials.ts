@@ -38,7 +38,11 @@ export const MEMBERSHIPS: Membership[] = [
     name: 'European Association for Cancer Research',
     note: { tr: 'Student Member', en: 'Student Member' },
   },
-  { abbr: 'ESE', name: 'European Society of Endocrinology' },
+  {
+    abbr: 'ESE',
+    name: 'European Society of Endocrinology',
+    note: { tr: 'Clinician Scientist · Early Career', en: 'Clinician Scientist · Early Career' },
+  },
   {
     abbr: 'TİHUD',
     name: 'Türk İç Hastalıkları Uzmanlık Derneği',
@@ -48,6 +52,7 @@ export const MEMBERSHIPS: Membership[] = [
     },
   },
   { abbr: 'DAHUDER', name: 'Dahiliye Uzmanları Derneği' },
+  { abbr: 'YTTD', name: 'Yaşam Tarzı Tıbbı Derneği' },
   { abbr: 'MOKAD', name: 'Moleküler Kanser Araştırma Derneği' },
 ];
 
@@ -63,8 +68,8 @@ export const CERTIFICATES: Certificate[] = [
   {
     abbr: 'TİHUD',
     title: {
-      tr: 'İç Hastalıkları Uzmanlık Yeterlilik Sınavı başarı sertifikası',
-      en: 'Internal Medicine Proficiency Examination (Yeterlilik), passed',
+      tr: 'İç Hastalıkları Uzmanlık Yeterlilik Sınavı · Başarı Belgesi',
+      en: 'Turkish Internal Medicine Proficiency Examination · Passed',
     },
     issuer: 'Türk İç Hastalıkları Uzmanlık Derneği',
     year: 2026,
