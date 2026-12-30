@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { LINKS, VELO_SPOTIFY_ARTIST_ID } from '../data/site';
 
-const title = 'Velo — Birkan Alaycı’nın gece kimliği';
+const title = 'Velo — Birkan Alaycı | DJ ve prodüktör';
 const description =
-  'Velo: Dr. Birkan Alaycı’nın akademik dışı gece kimliği. Vanitas estetiğinden beslenen dark/melodik tekno ve psytrance. Spotify’da dinleyin.';
+  'Birkan Alaycı’nın elektronik müzik projesi Velo. Melodik tekno ve psytrance, Spotify ve SoundCloud bağlantıları ve müzik hikâyesi.';
 ---
 
 <Base
@@ -18,24 +18,35 @@ const description =
 >
   <section class="section">
     <div class="container prose">
-      <p class="eyebrow">Kişisel · Gece</p>
+      <p class="eyebrow">DJ ve prodüktör · İstanbul</p>
       <h1>Velo</h1>
       <p class="velo-tagline">
-        Gündüz hekim, gece bir titreşim. <strong>Velo</strong> — örtü demek:
-        örten ama göstermekten vazgeçmeyen kumaş.
+        <strong>Velo</strong>, müzik üretirken ve DJ kabinine geçtiğimde kullandığım isim.
+        İtalyancada “örtü” demek.
       </p>
       <p class="lead mt-3">
-        Vanitas estetiğinden beslenen, dark/melodik tekno ile psytrance arasında
-        gerilmiş bir gece kimliği. Niyet dans ettirmek değil; bir titreşime davet
-        etmek, örtüyü göstermek ve kaldırmamak. Cihangir Casius’taki aylık setler
-        bu odanın açılışları.
+        Seti yavaş açmayı seviyorum. Karanlık bir tekno ritminin üzerinde bir melodi
+        beliriyor, ardından psytrance’in üçlemeli baslarıyla pistin hareketi değişiyor.
+        Stüdyoda da Cihangir’deki Casius’un kabininde de en çok o geçişin peşindeyim.
+      </p>
+      <p class="mt-2">
+        Velo’nun görsel dünyasını vanitas resimlerinden ve bir örtünün
+        neyi gizleyip neyi gösterdiği sorusundan yola çıkarak kurdum.
       </p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="velo-embed" style="max-width:42rem;">
+    <div class="container prose">
+      <h2>Dinle</h2>
+      <ul class="linklist mt-2">
+        <li><a href={LINKS.spotifyArtist} target="_blank" rel="noopener">Velo · Spotify</a></li>
+        <li><a href={LINKS.spotifyUser} target="_blank" rel="noopener">Spotify · Çalma listeleri</a></li>
+        <li><a href={LINKS.soundcloud} target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+
+      <div class="velo-embed mt-3" style="max-width:42rem;">
         <iframe
           src={`https://open.spotify.com/embed/artist/${VELO_SPOTIFY_ARTIST_ID}?utm_source=generator&theme=0`}
           width="100%"
@@ -46,25 +57,17 @@ const description =
           allowfullscreen
         ></iframe>
       </div>
-
-      <ul class="linklist mt-4">
-        <li><a href={LINKS.spotifyArtist} target="_blank" rel="noopener">Velo · Spotify</a></li>
-        <li><a href={LINKS.spotifyUser} target="_blank" rel="noopener">Spotify · Çalma listeleri</a></li>
-        <li><a href={LINKS.soundcloud} target="_blank" rel="noopener">SoundCloud</a></li>
-        <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
-      </ul>
     </div>
   </section>
 
   <section class="section velo-bio" style="padding-top:0;">
     <div class="container prose">
       <p class="eyebrow">Örtü ve Tel — kısa hesap</p>
-      <h2>Çalışma başlığı: <em>İğne Deliğinden Geçenler</em></h2>
+      <h2><em>İğne Deliğinden Geçenler</em></h2>
 
       <p class="lede mt-3">
-        Bu bir kibir değil, bir sayım: bir çocukken müzik kanallarını hatmedişten
-        bugün bir kulübün booth’unda durmaya uzanan çizgiyi bir kez düzgün
-        cümlelerle önüne sermek.
+        Kırklareli’nde müzik kanallarını ezberlediğim yıllardan İstanbul’daki
+        DJ kabinlerine uzanan hikâyemin şimdilik adı bu.
       </p>
 
       <p class="mt-3">
