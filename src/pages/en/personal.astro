@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import { LINKS, VELO_SPOTIFY_ARTIST_ID } from '../../data/site';
 
-const title = 'Velo — Birkan Alaycı’s night identity';
+const title = 'Velo — Birkan Alaycı | DJ & producer';
 const description =
-  'Velo: the non-academic night identity of Birkan Alaycı, MD. Dark/melodic techno and psytrance drawn from a vanitas aesthetic. Listen on Spotify.';
+  'Velo is Birkan Alaycı’s electronic music project. Listen to his melodic techno and psytrance on Spotify and SoundCloud.';
 ---
 
 <Base
@@ -18,24 +18,35 @@ const description =
 >
   <section class="section">
     <div class="container prose">
-      <p class="eyebrow">Personal · Night</p>
+      <p class="eyebrow">DJ &amp; producer · Istanbul</p>
       <h1>Velo</h1>
       <p class="velo-tagline">
-        Physician by day, a vibration by night. <strong>Velo</strong> means veil —
-        the cloth that covers yet never stops showing.
+        I make music and DJ as <strong>Velo</strong>. The name means “veil.”
       </p>
       <p class="lead mt-3">
-        A night identity drawn from a vanitas aesthetic, stretched between
-        dark/melodic techno and psytrance. The intent isn’t to make people dance,
-        but to invite a vibration — to show the veil and not lift it. Monthly sets
-        at Cihangir Casius are this room’s openings.
+        I like to let a set unfold slowly. A melody takes shape over a dark
+        techno groove, then the triplet bass of psytrance changes the way
+        the room moves. That’s the part I keep coming back to, from the studio
+        to the booth at Casius in Cihangir.
+      </p>
+      <p class="mt-2">
+        The visual side of Velo draws on vanitas paintings and the tension
+        between what a veil conceals and what it lets you see.
       </p>
     </div>
   </section>
 
   <section class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="velo-embed" style="max-width:42rem;">
+    <div class="container prose">
+      <h2>Listen</h2>
+      <ul class="linklist mt-2">
+        <li><a href={LINKS.spotifyArtist} target="_blank" rel="noopener">Velo · Spotify</a></li>
+        <li><a href={LINKS.spotifyUser} target="_blank" rel="noopener">Spotify · Playlists</a></li>
+        <li><a href={LINKS.soundcloud} target="_blank" rel="noopener">SoundCloud</a></li>
+        <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+
+      <div class="velo-embed mt-3" style="max-width:42rem;">
         <iframe
           src={`https://open.spotify.com/embed/artist/${VELO_SPOTIFY_ARTIST_ID}?utm_source=generator&theme=0`}
           width="100%"
@@ -46,24 +57,17 @@ const description =
           allowfullscreen
         ></iframe>
       </div>
-
-      <ul class="linklist mt-4">
-        <li><a href={LINKS.spotifyArtist} target="_blank" rel="noopener">Velo · Spotify</a></li>
-        <li><a href={LINKS.spotifyUser} target="_blank" rel="noopener">Spotify · Playlists</a></li>
-        <li><a href={LINKS.soundcloud} target="_blank" rel="noopener">SoundCloud</a></li>
-        <li><a href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a></li>
-      </ul>
     </div>
   </section>
 
   <section class="section velo-bio" style="padding-top:0;">
     <div class="container prose">
       <p class="eyebrow">The Veil and the String — a short reckoning</p>
-      <h2>Working title: <em>Those Who Pass Through the Needle’s Eye</em></h2>
+      <h2><em>Those Who Pass Through the Needle’s Eye</em></h2>
 
       <p class="lede mt-3">
-        Not vanity, but a tally: tracing — once, in proper sentences — the line from
-        a child memorizing music channels to standing in a club’s booth today.
+        A working title for the story of how I went from memorizing the music
+        channels on TV in Kırklareli to the DJ booth in Istanbul.
       </p>
 
       <p class="mt-3">
