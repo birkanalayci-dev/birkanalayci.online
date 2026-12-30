@@ -44,11 +44,13 @@ const personLd = {
   name: 'Birkan Alaycı',
   honorificPrefix: 'Dr.',
   honorificSuffix: 'MD',
-  jobTitle: lang === 'tr' ? 'İç hastalıkları uzmanı' : 'Internal medicine specialist',
+  jobTitle: lang === 'tr'
+    ? ['İç Hastalıkları Uzmanı', 'Physician-Investigator']
+    : ['Internal Medicine Specialist', 'Physician-Investigator'],
   description:
     lang === 'tr'
-      ? 'İç hastalıkları uzmanı; Koç Üniversitesi Hastanesi Klinik Araştırmalar Ünitesi’nde sub-investigator, İstinye Üniversitesi’nde moleküler onkoloji doktora öğrencisi.'
-      : 'Internal medicine specialist; sub-investigator at the Clinical Trials Unit, Koç University Hospital, and PhD student in molecular oncology at İstinye University.',
+      ? 'Koç Üniversitesi Hastanesi’nde onkoloji, hematoloji ve romatoloji alanlarında Faz I–III klinik araştırmalarda görev alan araştırmacı hekim. İstinye Üniversitesi’nde moleküler onkoloji doktora öğrencisi.'
+      : 'Physician-Investigator at Koç University Hospital working on Phase I–III trials in oncology, hematology and rheumatology. PhD student in molecular oncology at İstinye University.',
   url: base,
   image: ogImageAbs,
   worksFor: {
@@ -63,7 +65,7 @@ const personLd = {
   alumniOf: [
     { '@type': 'CollegeOrUniversity', name: 'Dokuz Eylül Üniversitesi Tıp Fakültesi' },
   ],
-  knowsAbout: ['Internal medicine', 'Clinical trials'],
+  knowsAbout: ['Internal medicine', 'Early-phase clinical trials', 'Molecular oncology', 'Evidence synthesis', 'Body composition'],
   sameAs: SAME_AS,
 };
 ---
