@@ -8,7 +8,7 @@ export const SITE = {
   nameTr: 'Dr. Birkan Alaycı',
   nameEn: 'Birkan Alaycı, MD',
   // İsim + kurum satırı (hero, footer, meta açıklamaları).
-  affiliationTr: 'Koç Üniversitesi Hastanesi, Clinical Trials Unit',
+  affiliationTr: 'Koç Üniversitesi Hastanesi, Klinik Araştırmalar Ünitesi',
   affiliationEn: 'Clinical Trials Unit, Koç University Hospital',
   unitShort: 'Clinical Trials Unit',
   phdTr: 'Moleküler Onkoloji Doktora Programı, İstinye Üniversitesi',
@@ -23,7 +23,7 @@ export const LINKS = {
   orcid: 'https://orcid.org/0000-0002-8244-0987',
   researchgate: 'https://www.researchgate.net/profile/Birkan-Alayci',
   github: 'https://github.com/birkanalayci-dev',
-  linkedin: 'https://www.linkedin.com/in/birkan-alayc%C4%B1-0a165056/',
+  linkedin: 'https://www.linkedin.com/in/birkanalayci/',
   // Kişisel / akademik dışı (Velo sayfasında toplanır):
   instagram: 'https://instagram.com/birkanalayci',
   soundcloud: 'https://soundcloud.com/birkanalayci',
@@ -47,8 +47,8 @@ export const REPOS: Repo[] = [
     name: 'glp1-lbm-dxa-meta-analysis',
     url: 'https://github.com/birkanalayci-dev/glp1-lbm-dxa-meta-analysis',
     desc: {
-      tr: 'GLP-1 ve ikili GIP/GLP-1 reseptör agonistlerinin DXA ile ölçülen yağsız ve yağ kütlesi üzerindeki etkilerine dair meta-analizin verisi ve R kodu (faz 3 RKÇ’ler; BMC Endocrine Disorders, 2026; PROSPERO CRD420261323497).',
-      en: 'Data and R code for the meta-analysis of DXA-measured lean and fat mass with GLP-1 and dual GIP/GLP-1 receptor agonists (phase 3 RCTs; BMC Endocrine Disorders, 2026; PROSPERO CRD420261323497).',
+      tr: 'Faz III çalışmalarında inkretin temelli tedavilerle yağ kütlesi ve yağsız kütledeki değişimleri inceledik. Meta-analizin verilerini ve R kodunu paylaştık.',
+      en: 'We examined changes in fat and lean mass with incretin-based therapies in Phase III trials. The dataset and R code for our meta-analysis are available here.',
     },
     tags: ['meta-analysis', 'DXA', 'GLP-1', 'R'],
   },
