@@ -103,12 +103,54 @@ const personLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageAbs} />
 
-    <meta name="theme-color" content="#1f6f78" />
+    <meta name="theme-color" content="#0c0c0e" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="yandex-verification" content="2d34b6832a906a4b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <style is:global>
+      /* The static print remains in place until a frame is ready. */
+      .hero-grid[data-kinetic]::after,
+      .theme-velo .section:first-child .prose[data-kinetic]::after { content:none }
+      .edition { position:relative; margin:0; min-width:0 }
+      .hero-grid .edition { width:100%; aspect-ratio:1.05 }
+      .edition canvas { display:block; width:100%; height:100%; position:absolute; inset:0 }
+      .edition figcaption {
+        position:absolute; bottom:-2.2rem; left:0; right:-.75rem;
+        display:flex; align-items:center; color:var(--text-muted);
+      }
+      .edition-legend {
+        margin-right:auto; display:flex; align-items:baseline; gap:.85rem;
+        font:400 .825rem/1.2 var(--sans); letter-spacing:-.015em;
+      }
+      .edition-legend span:first-child { font: .75rem var(--mono); color:var(--accent) }
+      .edition button {
+        appearance:none; background:none; border:none; color:inherit;
+        width:2.75rem; height:2.75rem; padding:0; display:grid; place-items:center;
+        cursor:pointer; touch-action:manipulation; transition:color .2s;
+      }
+      .edition button:hover,.edition button:focus-visible { color:var(--accent) }
+      .edition svg { width:1.19rem; height:1.19rem; fill:none; stroke:currentColor; stroke-width:1.6 }
+      .edition [data-motion] svg { width:1rem; height:1rem; stroke-width:2 }
+      .theme-velo .edition { position:absolute; inset:0; pointer-events:none }
+      .theme-velo .edition canvas {
+        z-index:-1; inset:-9rem auto auto 44%; width:min(64vw,49rem); height:auto; aspect-ratio:1;
+        mask-image:linear-gradient(95deg,transparent,#000 38%);
+      }
+      .theme-velo .edition figcaption { inset:-.7rem -.7rem auto auto; color:var(--accent) }
+      .theme-velo .edition button { pointer-events:auto }
+      @media (max-width:740px) {
+        .hero-grid .edition {
+          --edge:clamp(11rem,min(72vw,30svh),18rem);
+          order:-1; height:var(--edge); aspect-ratio:auto; margin-bottom:1.5rem;
+        }
+        .hero-grid .edition canvas { margin-inline:auto; width:var(--edge) }
+        .hero-grid .edition figcaption { bottom:-2.3rem }
+        .theme-velo .edition canvas { width:clamp(15rem,72vw,29rem); inset:-4.5rem auto auto 40%; opacity:.74 }
+      }
+      @media print { .edition { display:none } }
+    </style>
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">{lang === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
@@ -117,5 +159,255 @@ const personLd = {
       <slot />
     </main>
     <Footer lang={lang} />
+    {(trHref === '/' || bodyClass === 'theme-velo') && (
+      <>
+        <template id="kinetic-edition">
+          <figure class="edition">
+            <canvas aria-hidden="true"></canvas>
+            <figcaption>
+              <span class="edition-legend"><span></span><span></span></span>
+              <button type="button" data-step="-1">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+              </button>
+              <button type="button" data-motion>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+              </button>
+              <button type="button" data-step="1">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </button>
+            </figcaption>
+          </figure>
+        </template>
+        <script is:inline>
+          (() => {
+            const music = document.body.classList.contains('theme-velo');
+            const host = document.querySelector(music ? 'main .section:first-child .prose' : '.hero-grid');
+            if (!host || host.hasAttribute('data-kinetic')) return;
+            const figure = document.getElementById('kinetic-edition').content.firstElementChild.cloneNode(true);
+            const canvas = figure.querySelector('canvas');
+            const ctx = canvas.getContext('2d');
+            if (!ctx || !window.ResizeObserver || !window.IntersectionObserver) return;
+            const tr = document.documentElement.lang === 'tr';
+            const titles = tr ? ['Kıvrım','Yörünge','Düğüm','Taç','Gelgit'] : ['Fold','Orbit','Knot','Bloom','Tide'];
+            const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const legend = figure.querySelector('.edition-legend');
+            const toggle = figure.querySelector('[data-motion]');
+            function label(el, name) {
+              el.title = name;
+              el.setAttribute('aria-label',name);
+            }
+            if (!music) figure.setAttribute('aria-label',tr ? 'Hareketli çizgi serisi' : 'Moving line studies');
+            if (music) {
+              legend.remove();
+              for (const button of figure.querySelectorAll('[data-step]')) button.remove();
+              figure.setAttribute('aria-label',tr ? 'Örtü ve Tel' : 'Veil and Wire');
+            }
+            const { PI, sin, cos, hypot, min, max } = Math;
+            const tau = 2 * PI;
+            const mix = (a, b, f) => a + (b - a) * f;
+            const smooth = u => u * u * (3 - 2 * u);
+
+            // Each closed contour is a slice of a family of moving ellipses.
+            // Interpolate symmetric matrices so a half-turn has no seam.
+            function slice(id, a, p, dest, k) {
+              let x, y, u, v, angle;
+              const s = sin(a), c = cos(a);
+              if (id === 0) {
+                x = 98*s + 18*sin(2*a)*sin(p);
+                y = 98*c + 17*sin(3*a + 0.6)*sin(0.8*p);
+                u = 150 + 33*sin(3*a + 0.85*p);
+                v = 70 + 42*cos(2*a + 0.4 - 1.12*p);
+                angle = -a/2 + 0.24*sin(p + 0.6*sin(2*a)*sin(p));
+              } else if (id === 1) {
+                x = 42*s;
+                y = 46*c;
+                u = 178 + 45*sin(3*a + 0.55*p);
+                v = 127 + 36*sin(2*a - 0.7*p);
+                angle = -a/2 + 0.48 + 0.32*sin(p);
+              } else if (id === 2) {
+                const b = 2*a + 0.55*p;
+                x = 78*s + 134*sin(b);
+                y = 78*c - 134*cos(b);
+                const dx = 78*c + 268*cos(b), dy = -78*s + 268*sin(b);
+                const dz = 300*cos(3*a + 0.55*p);
+                angle = Math.atan2(dx, -dy);
+                u = 54 + 11*sin(3*a + 0.55*p + 0.5);
+                v = u * hypot(dz,18)/hypot(dx,dy,dz);
+              } else if (id === 3) {
+                const r = 116 + 36*cos(5*a + 0.56*p);
+                x = r*s; y = r*c;
+                u = 91 + 24*sin(5*a - 0.65*p);
+                v = 57 + 22*sin(3*a + p);
+                angle = -a + 1.2 + 0.42*cos(5*a + p);
+              } else {
+                x = 150*s + 28*sin(3*a + 0.67*p);
+                y = 84*sin(2*a) + 33*cos(a + 0.58*p);
+                u = 118 + 32*sin(3*a - 0.8*p);
+                v = 46 + 24*cos(2*a + 0.65*p);
+                angle = -a/2 + 0.45*sin(p) + 0.4;
+              }
+              dest[k] = x;
+              dest[k+1] = y;
+              dest[k+2] = (u+v)/2;
+              dest[k+3] = (u-v)/2 * cos(2*angle);
+              dest[k+4] = (u-v)/2 * sin(2*angle);
+            }
+
+            const colors = [[239,236,229], [165,203,230], [245,148,106], [220,184,232], [185,219,214]];
+            const count = 188;
+            const points = new Float64Array(count*5), sample = new Float64Array(5);
+            const curves = new Float64Array(count*5);
+            const tint = colors[0].slice();
+
+            function sculpture(ctx, w, h, time, from, to, amount, hold) {
+              const p = time * 0.193;
+              const turn = 0.38*sin(0.57*p);
+              let radius=0, x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
+              for (let i=0; i<count; i++) {
+                const k=i*5, a=tau*i/count;
+                if (!hold) slice(from,a,p,points,k);
+                if (hold || amount>0) {
+                  slice(to,a,p,sample,0);
+                  for (let j=0; j<5; j++) points[k+j] = mix(hold ? hold.points[k+j] : points[k+j],sample[j],amount);
+                }
+                const x = points[k]*cos(turn) - points[k+1]*sin(turn);
+                const y = points[k]*sin(turn) + points[k+1]*cos(turn);
+                radius += points[k+2];
+                const d = hypot(points[k+3],points[k+4]);
+                const u = points[k+2] + d, v = points[k+2] - d;
+                const r = Math.atan2(points[k+4],points[k+3])/2 + turn;
+                const ex = hypot(u*cos(r),v*sin(r)), ey = hypot(u*sin(r),v*cos(r));
+                x0=min(x0,x-ex); x1=max(x1,x+ex);
+                y0=min(y0,y-ey); y1=max(y1,y+ey);
+                curves[k]=x; curves[k+1]=y; curves[k+2]=u; curves[k+3]=v; curves[k+4]=r;
+              }
+              for(let j=0; j<3; j++) tint[j]=mix((hold ? hold.tint : colors[from])[j],colors[to][j],amount);
+              const dx=(x1-x0)/w, dy=(y1-y0)/h;
+              const z=1.91/(dx+dy+hypot(dx-dy,0.045));
+              ctx.save();
+              ctx.translate(w/2,h/2);
+              ctx.scale(z,z);
+              ctx.translate(-(x0+x1)/2,-(y0+y1)/2);
+              const ink=ctx.createLinearGradient(x0,y0,x1,y1);
+              const tone=f=>'rgb('+tint.map(c=>Math.round(mix(c,248,f))).join(',')+')';
+              ink.addColorStop(0,tone(0.65));
+              ink.addColorStop(0.57,tone(0));
+              ink.addColorStop(1,tone(0.32));
+              ctx.strokeStyle=ink;
+              ctx.lineWidth=min(1.28,0.68*(110*count/radius)**0.79);
+              for(let i=0; i<count; i++) {
+                const k=i*5, a=tau*i/count;
+                ctx.globalAlpha=0.48 + 0.16*cos(a-0.8-0.56*p) - 0.12*cos(3*a+1.3+0.44*p) + 0.06*sin(5*a);
+                ctx.beginPath();
+                ctx.ellipse(curves[k],curves[k+1],curves[k+2],curves[k+3],curves[k+4],0,tau);
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+            // Velo's score — two travelling waves, combed into a ribbon of filaments.
+            function veil(ctx, w, h, time) {
+              const p = time*0.22;
+              const ink = ctx.createLinearGradient(0,0,w,h);
+              ink.addColorStop(0,'#867dc2');
+              ink.addColorStop(0.45,'#d4ccfb');
+              ink.addColorStop(0.72,'#aaa1eb');
+              ink.addColorStop(1,'#b986ac');
+              ctx.strokeStyle=ink;
+              ctx.lineWidth=0.95;
+              ctx.save();
+              ctx.translate(w/2,h/2);
+              ctx.rotate(-0.59 + 0.10*sin(p*0.57));
+              ctx.scale(w/790,h/790);
+              for(let j=0; j<128; j++){
+                const v=j/127, b=v*2-1;
+                ctx.globalAlpha=0.29+0.23*sin(PI*v)+0.09*cos(9*v+p);
+                ctx.beginPath();
+                for(let i=0; i<=180; i++){
+                  const u=i/180, a=u*tau;
+                  const wave=sin(a*1.43 - 1.65 + b*1.55 + 0.8*sin(p*0.77));
+                  const y=(117*b + 115*wave + 55*cos(a*2.6 - 2*b - p)) * sin(PI*u);
+                  const x=740*(u-0.5) + 57*cos(a*1.9+b*2+p*0.62);
+                  ctx.lineTo(x,y);
+                }
+                ctx.stroke();
+              }
+              ctx.restore();
+            }
+            // Eight seconds of continuous motion, then a ten-second transformation.
+            const period = 18;
+            let time=0, age=0, index=0, current=-1, hold=null;
+            let playing=!motion.matches, visible=false, raf=0, last=null;
+            const wrap = i => (i + titles.length) % titles.length;
+            function paint() {
+              const w=canvas.width, h=canvas.height;
+              ctx.clearRect(0,0,w,h);
+              if (music) return veil(ctx,w,h,time);
+              const f = hold ? smooth(min(1,age/1.6)) : smooth(max(0,(age-8)/(period-8)));
+              const next = hold ? index : wrap(index+1);
+              sculpture(ctx,w,h,time,index,next,f,hold);
+              const frame = hold || f<0.5 ? index : next;
+              if (current !== frame) {
+                current=frame;
+                legend.firstElementChild.textContent=String(frame+1).padStart(2,'0');
+                legend.lastElementChild.textContent=titles[frame];
+              }
+            }
+            function resize() {
+              const rect=canvas.getBoundingClientRect();
+              if (!rect.width || !rect.height) return;
+              const dpr=min(1120/max(rect.width,rect.height),max(1.5,min(2.5,window.devicePixelRatio || 1)));
+              const w=Math.round(rect.width*dpr), h=Math.round(rect.height*dpr);
+              if (canvas.width===w && canvas.height===h) return;
+              canvas.width=w;
+              canvas.height=h;
+              paint();
+            }
+            function tick(now) {
+              if (last===null) last=now;
+              const ms=now-last;
+              if (ms>=1000/30-1) {
+                const dt=min(0.08,ms/1000);
+                last=now;
+                time+=dt;
+                age+=dt;
+                if (hold && age>=1.6) { hold=null; age=0 }
+                if (!music && age>=period) { index=wrap(index+1); age-=period }
+                paint();
+              }
+              raf=requestAnimationFrame(tick);
+            }
+            function sync() {
+              cancelAnimationFrame(raf);
+              last=null;
+              if (playing && visible && !document.hidden) raf=requestAnimationFrame(tick);
+              label(toggle, playing ? (tr?'Hareketi durdur':'Pause animation') : (tr?'Hareketi başlat':'Play animation'));
+              toggle.querySelector('path').setAttribute('d',playing?'M8 5v14M16 5v14':'M6 4L19 12 6 20Z');
+            }
+            for (const button of figure.querySelectorAll('[data-step]')) {
+              const step=Number(button.dataset.step);
+              label(button,step<0 ? (tr?'Önceki form':'Previous form') : (tr?'Sonraki form':'Next form'));
+              button.addEventListener('click',()=>{
+                hold=playing && !motion.matches ? {points:points.slice(),tint:tint.slice()} : null;
+                index=wrap(current+step);
+                age=0;
+                paint();
+              });
+            }
+            toggle.addEventListener('click',()=>{ playing=!playing; sync() });
+            motion.addEventListener('change',()=>{ playing=!motion.matches; sync() });
+            document.addEventListener('visibilitychange',sync);
+            host.append(figure);
+            resize();
+            host.setAttribute('data-kinetic','');
+            sync();
+            new ResizeObserver(resize).observe(canvas);
+            new IntersectionObserver(([entry])=>{
+              visible=entry.isIntersecting;
+              sync();
+            }).observe(canvas);
+          })();
+        </script>
+      </>
+    )}
   </body>
 </html>
