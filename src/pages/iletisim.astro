@@ -4,7 +4,7 @@ import { LINKS, SITE } from '../data/site';
 
 const title = 'İletişim — Dr. Birkan Alaycı';
 const description =
-  'Dr. Birkan Alaycı ile akademik ve profesyonel iletişim: LinkedIn, ORCID, Google Scholar, ResearchGate ve GitHub profilleri. Koç Üniversitesi, Clinical Trials Unit.';
+  'Koç Üniversitesi Hastanesi’nde araştırmacı hekim olarak çalışan Dr. Birkan Alaycı ile bilimsel iş birliği, yayınlar ve açık veri konusunda iletişim.';
 ---
 
 <Base {title} {description} lang="tr" trHref="/iletisim/" enHref="/en/contact/">
@@ -13,12 +13,16 @@ const description =
       <p class="eyebrow">İletişim</p>
       <h1>Akademik &amp; profesyonel iletişim</h1>
       <p class="lead mt-2">
-        Araştırma iş birliği, yayın ve akademik konular için aşağıdaki kanalları
-        kullanabilirsiniz.
+        Araştırma iş birlikleri ve yayınlarımla ilgili sorular için bana
+        LinkedIn’den yazabilirsiniz. Mesajınızda araştırma konusunu veya
+        ilgili makalenin başlığını belirtmeniz yeterli.
       </p>
-
-      <ul class="linklist mt-4">
-        <li><a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <div class="cta-row mt-3">
+        <a class="btn btn-primary" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn’den ulaşın</a>
+        <a class="btn btn-secondary" href="/arastirma/#open-data">Veri ve R kodu</a>
+      </div>
+      <h2 class="mt-4">Araştırmacı profilleri</h2>
+      <ul class="linklist mt-2">
         <li><a href={LINKS.orcid} target="_blank" rel="noopener">ORCID</a></li>
         <li><a href={LINKS.scholar} target="_blank" rel="noopener">Google Scholar</a></li>
         <li><a href={LINKS.researchgate} target="_blank" rel="noopener">ResearchGate</a></li>
@@ -26,12 +30,12 @@ const description =
       </ul>
 
       <div class="note mt-4">
-        <strong>Kurum:</strong> {SITE.affiliationTr}, {SITE.cityTr}.
+        <strong>Physician-Investigator</strong> · {SITE.affiliationTr}, {SITE.cityTr}.
       </div>
 
       <p class="small muted mt-4">
         Bu site üzerinden muayene, randevu veya tıbbi danışmanlık hizmeti
-        verilmemektedir.
+        verilmemektedir. Lütfen hasta bilgisi veya tıbbi belge göndermeyin.
       </p>
     </div>
   </section>
