@@ -18,9 +18,7 @@ export type Publication = {
 };
 
 export const PUBLICATIONS: Publication[] = [
-  // Research Square ön baskısının (rs-9973131) hakemli sürümü; ön baskı bu
-  // kayıtla değiştirildi. Article in Press, 21 Ekim 2026. Version of Record
-  // yayımlanınca status kaldırılacak, venue'ye cilt ve makale numarası eklenecek.
+  // Hakemli sürüm, çevrimiçi yayın tarihi 21 Ekim 2026.
   {
     title:
       'DXA-measured lean and fat mass differences with incretin-based therapy versus comparators: a meta-analysis of phase 3 trials',
@@ -33,7 +31,7 @@ export const PUBLICATIONS: Publication[] = [
     type: 'article',
     url: 'https://doi.org/10.1186/s12902-026-02679-z',
     doi: '10.1186/s12902-026-02679-z',
-    status: { tr: 'Erken erişim', en: 'Article in Press' },
+    status: { tr: 'Çevrimiçi yayın · 21 Ekim 2026', en: 'Published online · 21 October 2026' },
   },
   // COSTEM 2026 poster bildirileri. Yazar adları, sırası ve poster numaraları
   // kongre sitesindeki özet PDF'lerinde basıldığı gibidir. Özet kitabı ya da
@@ -53,6 +51,7 @@ export const PUBLICATIONS: Publication[] = [
       '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026 · Poster #18',
     year: 2026,
     type: 'poster',
+    url: 'https://costem.cme-congresses.com/wp-content/uploads/2026/08/Abstract-20.pdf',
   },
   {
     title:
@@ -69,6 +68,7 @@ export const PUBLICATIONS: Publication[] = [
       '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026 · Poster #4',
     year: 2026,
     type: 'poster',
+    url: 'https://costem.cme-congresses.com/wp-content/uploads/2026/08/Abstract-5.pdf',
   },
   {
     title:
@@ -84,6 +84,7 @@ export const PUBLICATIONS: Publication[] = [
       '11th Congress on Controversies in Stem Cell Transplantation and Cellular Therapies (COSTEM 2026), Berlin, Germany · 1–4 October 2026 · Poster #19',
     year: 2026,
     type: 'poster',
+    url: 'https://costem.cme-congresses.com/wp-content/uploads/2026/08/Abstract-22.pdf',
   },
   {
     title:
@@ -119,7 +120,7 @@ export const PUBLICATIONS: Publication[] = [
       'İnciraltı Yerleşkesinde Biyoistatistik ve Biyoinformatik Program Kullanım Sıklığı ve Farkındalığı',
     authors: [
       { name: 'Çalıbaşı G' },
-      { name: 'Kaçar G' },
+      { name: 'Kaçar KG' },
       { name: 'Doğan Y' },
       { name: 'Tarı M' },
       { name: 'Sarı B' },
@@ -130,7 +131,7 @@ export const PUBLICATIONS: Publication[] = [
       { name: 'Engin OT' },
       { name: 'Canbeldek M' },
       { name: 'Alashqar A' },
-      { name: 'Amırfalla A' },
+      { name: 'Amirfalla A' },
       { name: 'Dağdeviren K' },
       { name: 'Akbarpour M' },
       { name: 'Uysal T' },
@@ -141,6 +142,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'Dokuz Eylül Üniversitesi Tıp Fakültesi Dergisi 2014;28(2):45–50',
     year: 2014,
     type: 'article',
-    url: 'https://search.trdizin.gov.tr/tr/yayin/detay/230765',
+    url: 'https://doi.org/10.18614/deutfd.60271',
+    doi: '10.18614/deutfd.60271',
   },
 ];
