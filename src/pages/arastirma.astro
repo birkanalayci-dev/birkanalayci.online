@@ -6,7 +6,7 @@ import { PEER_REVIEWS, reviewTotal } from '../data/reviews';
 
 const title = 'Araştırma & Yayınlar — Dr. Birkan Alaycı';
 const description =
-  'Dr. Birkan Alaycı’nın yayınları ve poster bildirileri; ORCID, Google Scholar ve ResearchGate profilleri.';
+  'Dr. Birkan Alaycı’nın klinik araştırmaları, yayınları ve hakemlikleri. Kök hücre nakli bildirileri ve DXA meta-analizinin açık verileri ile R kodu.';
 ---
 
 <Base {title} {description} lang="tr" trHref="/arastirma/" enHref="/en/research/">
@@ -16,34 +16,49 @@ const description =
       <h1>Araştırma &amp; yayınlar</h1>
 
       <p class="lead mt-2">
-        Yayımlanmış makalelerim arasında inkretin temelli tedavilerle DXA ile
-        ölçülen yağsız ve yağ kütlesi farklarını inceleyen bir meta-analiz (2026),
-        trimetoprim-sülfametoksazolle ilişkili tip 4 renal tübüler asidoz olgusu
-        (2025) ve Paget kemik hastalığında metabolik sendrom sıklığını inceleyen
-        bir çalışma (2022) var. Ayrıca allojenik hematopoetik kök hücre nakli
-        sonuçları üzerine COSTEM 2026’daki üç poster bildirisinde ortak yazarım.
+        Klinik araştırmalarda ilk etkinlik ve güvenlilik bulgularını nasıl
+        yorumladığımızla ilgileniyorum. Meta-analizlerde ise hasta grubu veya
+        karşılaştırılan tedavi değiştiğinde sonuca ne kadar güvenebileceğimizi
+        araştırıyorum.
       </p>
-
-      <p class="eyebrow mt-4">İlgi alanları</p>
-      <ul class="tag-row mt-2">
-        <li class="tag-chip">Klinik araştırmalar</li>
-        <li class="tag-chip">Metabolik tıp ve vücut kompozisyonu</li>
-        <li class="tag-chip">Moleküler onkoloji</li>
+      <p class="mt-2">
+        Onkoloji, hematoloji ve romatoloji çalışmalarında görev alıyorum.
+        Lösemi ve miyelofibrozis hastalarında allojenik hematopoetik kök hücre
+        nakli sonuçlarını inceleyen üç <a href="https://costem.cme-congresses.com/posters/" target="_blank" rel="noopener">COSTEM 2026 bildirisinin</a>
+        ortak yazarıyım.
+      </p>
+      <ul class="linklist mt-3">
+        <li><a href="#publications">Yayınlar</a></li>
+        <li><a href="#open-data">Veri ve R kodu</a></li>
+        <li><a href="#review">Hakemlik</a></li>
       </ul>
     </div>
   </section>
 
   <section class="section" style="padding-top:0;">
     <div class="container">
-      <h2>Veri ve kod</h2>
+      <h2 id="open-data">İnkretin tedavileri ve vücut kompozisyonu</h2>
       <div class="grid grid-2 mt-3">
+        <article class="card">
+          <p class="small muted">BMC Endocrine Disorders · 2026</p>
+          <h3 class="mt-1">Kilo değişirken yağ ve yağsız kütle nasıl değişiyor?</h3>
+          <p class="mt-1">
+            Beş randomize Faz III çalışmasının DXA ölçümlerini inceledik.
+            Obezitede plasebo kontrollü iki çalışmayı, tip 2 diyabette aktif
+            tedavileri karşılaştıran üç çalışmadan ayrı değerlendirdik.
+          </p>
+          <p class="mt-2"><a href="https://doi.org/10.1186/s12902-026-02679-z" target="_blank" rel="noopener">Makaleyi oku</a></p>
+        </article>
         {
           REPOS.map((r) => (
             <article class="card">
-              <h3 style="font-size:1.05rem;">
-                <a href={r.url} target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">{r.name}</a>
-              </h3>
+              <p class="small muted">PROSPERO · CRD420261323497</p>
+              <h3 class="mt-1">Açık veri ve R kodu</h3>
               <p class="mt-1">{r.desc.tr}</p>
+              <p class="mt-2">
+                <a href={r.url} target="_blank" rel="noopener">GitHub</a> ·
+                <a href="https://doi.org/10.5281/zenodo.19158245" target="_blank" rel="noopener">Zenodo arşivi</a>
+              </p>
               <ul class="tag-row mt-2">
                 {r.tags.map((t) => <li class="tag-chip">{t}</li>)}
               </ul>
@@ -56,7 +71,7 @@ const description =
 
   <section class="section" style="padding-top:0;">
     <div class="container">
-      <h2>Yayınlar</h2>
+      <h2 id="publications">Yayınlar</h2>
       <p class="muted mt-1">En güncel liste için ORCID ve Google Scholar profillerine bakınız.</p>
       <div class="mt-3">
         <PublicationList lang="tr" />
@@ -66,7 +81,7 @@ const description =
 
   <section class="section" style="padding-top:0;">
     <div class="container">
-      <h2>Hakemlik</h2>
+      <h2 id="review">Hakemlik</h2>
       {
         PEER_REVIEWS.map((y) => (
           <>
@@ -79,6 +94,12 @@ const description =
           </>
         ))
       }
+      <h3 class="mt-3">Bildiri değerlendirmesi</h3>
+      <p class="mt-1">
+        Aralık 2026’da American College of Physicians’ın 2026–2027 Ulusal
+        Bildiri Yarışmaları değerlendirme kurulunda kalite iyileştirme ve
+        hasta güvenliği alanında 21 bildiri özeti değerlendirdim.
+      </p>
     </div>
   </section>
 
