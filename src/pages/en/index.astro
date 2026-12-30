@@ -3,9 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { HAS_PORTRAIT, LINKS, REPOS, SITE } from '../../data/site';
 import { PUBLICATIONS } from '../../data/publications';
 
-const title = 'Birkan Alaycı, MD — Clinical Research, Clinical Trials Unit, Koç University Hospital';
+const title = 'Birkan Alaycı, MD — Physician-Investigator | Internal Medicine';
 const description =
-  'Birkan Alaycı, MD, internal medicine specialist at the Clinical Trials Unit, Koç University Hospital, Istanbul; PhD student in molecular oncology at İstinye University.';
+  'Physician-Investigator at Koç University Hospital in Istanbul. Phase I–III clinical trials in oncology, hematology and rheumatology. PhD student in molecular oncology.';
 
 const featured = PUBLICATIONS.filter((p) => p.type === 'preprint' || p.type === 'article').slice(0, 2);
 ---
@@ -15,13 +15,13 @@ const featured = PUBLICATIONS.filter((p) => p.type === 'preprint' || p.type === 
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Clinical research · {SITE.cityEn}</p>
+        <p class="eyebrow">Physician-Investigator · {SITE.cityEn}</p>
         <h1>{SITE.nameEn}</h1>
         <p class="affil">{SITE.affiliationEn}</p>
         <p class="lead">
-          I’m an internal medicine specialist. I work at the Clinical Trials Unit
-          of Koç University Hospital and I’m a PhD student in molecular oncology at
-          İstinye University.
+          I’m an internal medicine specialist working on Phase I–III clinical trials.
+          Most of my work is in oncology, with additional studies in hematology
+          and rheumatology.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/en/research/">Research &amp; publications</a>
@@ -54,17 +54,18 @@ const featured = PUBLICATIONS.filter((p) => p.type === 'preprint' || p.type === 
       <p class="eyebrow">Currently</p>
       <div class="grid grid-2 mt-2">
         <div class="card">
-          <h3>Clinical Trials Unit</h3>
+          <h3>Clinical trials</h3>
           <p>
-            Sub-investigator since September 2026. I examine participants in the
-            trials I’m delegated to; most are early-phase oncology studies.
+            I joined the Clinical Trials Unit in October 2026. I examine participants,
+            assess adverse events and follow patients through treatment, with a
+            particular interest in early-phase oncology trials.
           </p>
         </div>
         <div class="card">
-          <h3>PhD in Molecular Oncology</h3>
+          <h3>Doctoral studies in molecular oncology</h3>
           <p>
-            İstinye University, Institute of Graduate Studies — PhD Programme in
-            Molecular Oncology (2026 – ).
+            I’m a PhD student at İstinye University. I’m interested in how tumor
+            biology and the immune response can inform the design of clinical trials.
           </p>
         </div>
       </div>
@@ -76,9 +77,10 @@ const featured = PUBLICATIONS.filter((p) => p.type === 'preprint' || p.type === 
     <div class="container">
       <p class="eyebrow">Research interests</p>
       <ul class="tag-row mt-2">
-        <li class="tag-chip">Clinical trials</li>
-        <li class="tag-chip">Metabolic medicine &amp; body composition</li>
-        <li class="tag-chip">Molecular oncology</li>
+        <li class="tag-chip">Early-phase trials</li>
+        <li class="tag-chip">Translational oncology</li>
+        <li class="tag-chip">Evidence synthesis</li>
+        <li class="tag-chip">Body composition</li>
       </ul>
     </div>
   </section>
@@ -87,11 +89,11 @@ const featured = PUBLICATIONS.filter((p) => p.type === 'preprint' || p.type === 
   <section class="section" style="padding-top:0;">
     <div class="container">
       <p class="eyebrow">Selected work</p>
-      <div class="grid grid-2 mt-2">
+      <div class="grid grid-3 mt-2">
         {
           featured.map((p) => (
             <article class="card">
-              <p class="small muted">{p.venue} · {p.year}</p>
+              <p class="small muted">{p.venue.includes(String(p.year)) ? p.venue : `${p.venue} · ${p.year}`}</p>
               <h3 class="mt-1" style="font-size:1.05rem;line-height:1.35;">
                 {p.url ? <a href={p.url} target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">{p.title}</a> : p.title}
               </h3>
@@ -103,7 +105,7 @@ const featured = PUBLICATIONS.filter((p) => p.type === 'preprint' || p.type === 
             <article class="card">
               <p class="small muted">GitHub · open source</p>
               <h3 class="mt-1" style="font-size:1.05rem;">
-                <a href={r.url} target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">{r.name}</a>
+                <a href={r.url} target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">DXA meta-analysis · Data and R code</a>
               </h3>
               <p class="mt-1">{r.desc.en}</p>
             </article>
@@ -113,6 +115,7 @@ const featured = PUBLICATIONS.filter((p) => p.type === 'preprint' || p.type === 
       <div class="cta-row mt-3">
         <a class="btn btn-secondary" href="/en/research/">All publications and projects</a>
         <a class="btn btn-secondary" href={LINKS.orcid} target="_blank" rel="noopener">ORCID</a>
+        <a class="btn btn-secondary" href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </section>
